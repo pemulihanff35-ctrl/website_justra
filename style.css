@@ -1,0 +1,479 @@
+/* ======== 0. PENGATURAN GLOBAL & VARIABEL ======== */
+
+/* Ganti warna utama Anda di sini. 
+Cari "Color Palette Generator" di Google untuk menemukan kombinasi yang bagus.
+*/
+:root {
+    --color-primary: #007BFF; /* Biru cerah (untuk tombol & link) */
+    --color-primary-dark: #0056b3; /* Biru lebih gelap (untuk hover) */
+    --color-dark: #1a1a1a;        /* Teks utama (Hitam pekat) */
+    --color-secondary: #444;     /* Teks sekunder (Abu-abu gelap) */
+    --color-light: #f9f9f9;       /* Latar belakang (Putih gading) */
+    --color-white: #ffffff;       /* Putih bersih */
+    --font-utama: 'Inter', system-ui, -apple-system, sans-serif;
+    --container-width: 1100px;
+    --container-width-narrow: 700px;
+    --border-radius: 8px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Reset CSS dasar */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* Membuat scroll saat klik navigasi menjadi halus */
+}
+
+body {
+    font-family: var(--font-utama);
+    line-height: 1.7;
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    font-size: 17px;
+}
+
+/* Penampung (Container) untuk menjaga konten tetap di tengah */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.container-narrow {
+    max-width: var(--container-width-narrow);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Pengaturan umum untuk setiap bagian (Section) */
+section {
+    padding: 100px 0;
+}
+
+.section-title {
+    font-size: 3rem; /* 48px */
+    font-weight: 900;
+    color: var(--color-dark);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.section-subtitle {
+    font-size: 1.25rem; /* 20px */
+    text-align: center;
+    color: var(--color-secondary);
+    margin-top: -1.5rem;
+    margin-bottom: 4rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+}
+
+p {
+    margin-bottom: 1.5rem;
+    color: var(--color-secondary);
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ======== 1. HEADER & NAVIGASI ======== */
+.navbar {
+    background-color: var(--color-white);
+    border-bottom: 1px solid #eee;
+    padding: 1.5rem 0;
+    position: sticky; /* Tetap di atas saat di-scroll */
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.5rem; /* 24px */
+    font-weight: 900;
+    color: var(--color-dark);
+}
+
+.nav-menu a {
+    margin-left: 1.5rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.nav-menu a:hover {
+    color: var(--color-primary);
+}
+
+/* Tombol khusus di navigasi */
+.nav-button {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+}
+.nav-button:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-white);
+}
+
+/* ======== 2. BAGIAN HERO (UTAMA) ======== */
+.hero {
+    background-color: var(--color-white);
+    padding: 80px 0; /* Padding lebih kecil dari section lain */
+}
+
+.hero .container {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-image {
+    flex-basis: 300px; /* Ukuran gambar */
+    height: 300px;
+    border-radius: 50%; /* Membuat gambar jadi bulat */
+    object-fit: cover; /* Memastikan gambar tidak gepeng */
+    border: 10px solid var(--color-white);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hero-title {
+    font-size: 3.5rem; /* 56px */
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title .highlight {
+    /* Sorotan untuk kalimat utama Anda */
+    color: var(--color-primary);
+    display: block; /* Membuatnya jadi baris baru */
+    margin-top: 0.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem; /* 20px */
+    color: var(--color-secondary);
+    margin-bottom: 2rem;
+}
+
+/* Pengaturan Tombol */
+.btn {
+    display: inline-block;
+    padding: 0.9rem 1.8rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-white);
+    transform: translateY(-2px); /* Efek sedikit terangkat */
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-secondary);
+    border: 2px solid #ddd;
+}
+.btn-secondary:hover {
+    background-color: #eee;
+    color: var(--color-dark);
+    transform: translateY(-2px);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+/* ======== 3. TENTANG SAYA (THE STORY) ======== */
+.tentang {
+    background-color: var(--color-white);
+    text-align: center;
+}
+
+.tentang p {
+    font-size: 1.25rem; /* 20px */
+    line-height: 1.8;
+}
+
+/* ======== 4. FILOSOFI KERJA ======== */
+.filosofi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 kolom */
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.filosofi-item {
+    background-color: var(--color-white);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.filosofi-item:hover {
+    transform: translateY(-5px); /* Efek terangkat saat di-hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.filosofi-item h3 {
+    font-size: 1.5rem; /* 24px */
+    color: var(--color-primary);
+}
+
+/* ======== 5. KARYA UTAMA (PORTOFOLIO) ======== */
+.karya {
+    background-color: var(--color-white);
+}
+
+.karya-item {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 5rem;
+    background: var(--color-white);
+}
+
+.karya-item.reverse {
+    flex-direction: row-reverse; /* Membalik urutan gambar dan teks */
+}
+
+.karya-gambar {
+    flex: 1;
+    max-width: 50%;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.karya-konten {
+    flex: 1;
+}
+
+.karya-judul {
+    font-size: 2rem; /* 32px */
+}
+
+.karya-konten p {
+    margin-bottom: 1rem;
+}
+
+.karya-konten strong {
+    color: var(--color-dark);
+}
+
+/* ======== 6. TESTIMONI ======== */
+.testimoni {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+}
+
+.testimoni .section-title {
+    color: var(--color-white);
+}
+
+.testimoni-quote blockquote {
+    font-size: 1.75rem; /* 28px */
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.testimoni-quote cite {
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    opacity: 0.9;
+}
+.testimoni-quote cite strong {
+    display: block;
+    font-size: 1.1rem;
+}
+
+
+/* ======== 7. KONTAK ======== */
+.kontak {
+    background-color: var(--color-dark);
+    color: #ccc;
+    text-align: center;
+}
+
+.kontak .section-title {
+    color: var(--color-white);
+}
+
+.kontak p {
+    font-size: 1.25rem; /* 20px */
+    margin-bottom: 2.5rem;
+    color: #bbb;
+}
+
+.kontak-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* Mengubah style tombol di bagian kontak */
+.kontak .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.kontak .btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+.kontak .btn-secondary {
+    border-color: #555;
+    color: #ccc;
+}
+.kontak .btn-secondary:hover {
+    background-color: #333;
+    color: var(--color-white);
+}
+
+
+/* ======== 8. FOOTER ======== */
+.footer {
+    background-color: var(--color-dark);
+    color: #888;
+    padding: 3rem 0;
+    border-top: 1px solid #333;
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links a {
+    color: #888;
+    margin-left: 1rem;
+    font-weight: 700;
+}
+.footer-links a:hover {
+    color: var(--color-white);
+}
+
+
+/* ======== 9. RESPONSIVE (UNTUK HP) ======== */
+@media (max-width: 768px) {
+    /* Aturan ini akan berlaku jika lebar layar 768px atau kurang */
+    
+    body {
+        font-size: 16px;
+    }
+
+    .section-title {
+        font-size: 2.25rem; /* 36px */
+    }
+
+    /* Navigasi belum dibuat menu burger, jadi kita sembunyikan link */
+    /* Untuk website profesional, disarankan belajar JavaScript untuk ini */
+    /* Tapi untuk sementara, kita buat lebih simpel */
+    .nav-menu {
+        /* Untuk versi HP, kita sembunyikan menu lengkap */
+        /* Anda bisa menghapus tombol/link yang tidak perlu */
+        display: none; 
+    }
+    
+    .navbar .container {
+        justify-content: center; /* Logo di tengah */
+    }
+
+    /* Hero */
+    .hero .container {
+        flex-direction: column; /* Susun ke bawah */
+        text-align: center;
+        gap: 2rem;
+    }
+    .hero-image {
+        width: 200px;
+        height: 200px;
+        margin-top: 1rem;
+    }
+    .hero-title {
+        font-size: 2.5rem; /* 40px */
+    }
+    .hero-buttons {
+        justify-content: center;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /* Filosofi */
+    .filosofi-grid {
+        grid-template-columns: 1fr; /* 1 kolom */
+    }
+
+    /* Karya */
+    .karya-item,
+    .karya-item.reverse {
+        flex-direction: column; /* Susun ke bawah */
+        gap: 1.5rem;
+    }
+    .karya-gambar {
+        max-width: 100%;
+    }
+    
+    /* Testimoni */
+    .testimoni-quote blockquote {
+        font-size: 1.25rem; /* 20px */
+    }
+    
+    /* Kontak */
+    .kontak-links {
+        flex-direction: column;
+    }
+    
+    /* Footer */
+    .footer .container {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    .footer-links a {
+        margin: 0 0.5rem;
+    }
+}
